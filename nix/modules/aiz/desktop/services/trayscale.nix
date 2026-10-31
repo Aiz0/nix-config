@@ -1,5 +1,6 @@
 _: {
   flake.homeModules.aizDesktop = {
-    services.trayscale.enable = true;
+    # https://github.com/NixOS/nixpkgs/pull/576958
+    services.trayscale.enable = false;
   };
 }
