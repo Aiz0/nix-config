@@ -1,7 +1,6 @@
 _: {
   flake.homeModules.aizDesktop = {
     config,
-    pkgs,
     lib,
     ...
   }: {
@@ -57,6 +56,7 @@ _: {
         shell = {
           avatar_path = config.myHome.avatar.path;
           clipboard_enabled = false; # I use vicinae
+          password_style = "random"; # random icons mask input
         };
         location.address = "Stockholm, Sweden";
 
@@ -89,6 +89,7 @@ _: {
         };
 
         #lockscreen
+        lockscreen.transition = ["fade"];
         lockscreen_widgets = let
           primaryMonitors = lib.filter (m: m.primary) config.myHome.monitors;
           otherMonitors = lib.filter (m: !m.primary) config.myHome.monitors;
