@@ -78,15 +78,8 @@ _: {
 
         # Idle
         idle = {
-          behavior_order = ["lower_brightness" "lock"];
+          behavior_order = ["lock"];
           behavior = {
-            lower_brightness = {
-              timeout = 180;
-              action = "command";
-              command = "${pkgs.brightnessctl}/bin/brightnessctl -s set 10";
-              resume_command = "${pkgs.brightnessctl}/bin/brightnessctl -r";
-              enabled = false;
-            };
             lock = {
               timeout = 300;
               action = "lock";
