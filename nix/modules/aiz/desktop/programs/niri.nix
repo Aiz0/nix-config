@@ -19,14 +19,13 @@ _: {
           default = [
             "gtk"
             "gnome"
-            "kde"
           ];
+          "org.freedesktop.impl.portal.Settings" = "gtk";
         };
         niri = {
           default = [
             "gtk"
             "gnome"
-            "kde"
           ];
           "org.freedesktop.impl.portal.FileChooser" = "kde";
         };
