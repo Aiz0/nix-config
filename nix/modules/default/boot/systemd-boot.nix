@@ -1,8 +1,6 @@
 _: {
   flake.nixosModules.default = {
     boot = {
-      initrd.systemd.enable = true;
-
       loader = {
         efi.canTouchEfiVariables = true;
 
