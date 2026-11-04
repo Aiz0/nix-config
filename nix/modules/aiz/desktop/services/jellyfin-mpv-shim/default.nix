@@ -3,6 +3,7 @@ _: {
     osConfig,
     config,
     self,
+    pkgs,
     ...
   }: {
     services.jellyfin-mpv-shim = {
@@ -17,27 +18,18 @@ _: {
       mpvBindings = {
         "shift+x" = "set sub-delay 0";
 
-        # crop.lua
-        # ==========
-        # start cropping
-        "c" = "script-message-to crop start-crop hard";
-        "alt+c" = "script-message-to crop start-crop soft";
-        # delogo mode can be used like so
-        "l" = "script-message-to crop start-crop delogo";
-        # remove the crop
-        "d" = "vf del -1";
+        # clipping (mpvcut.lua)
+        "c" = "script-binding mpvcut/set-start";
+        "v" = "script-binding mpvcut/set-end";
+        "b" = "script-binding mpvcut/make-clip";
+        "a" = "script-binding mpvcut/cycle-profile";
+        "C" = "script-binding mpvcut/cancel";
 
-        # or use the ready-made "toggle" binding
-        "C" = "script-message-to crop toggle-crop hard";
-
-        # remove the soft zoom
-        "0" = "set video-pan-x 0; set video-pan-y 0; set video-zoom 0";
-
-        # encode.lua
-        # ============
-        # use default profile (makes vp8 webms)
-        "e" = "script-message-to encode set-timestamp encode_webm";
-        "E" = "script-message-to encode set-timestamp encode_slice";
+        # bookmarks (jfbookmarks.lua)
+        "n" = "script-binding jfbookmarks/add";
+        "alt+n" = "script-binding jfbookmarks/next";
+        "alt+p" = "script-binding jfbookmarks/prev";
+        "N" = "script-binding jfbookmarks/menu";
       };
 
       settings = {
@@ -46,6 +38,8 @@ _: {
         fullscreen = true;
         # use uosc instead
         osc_style = "custom";
+        # shim menu (mpv's mute key is unused)
+        kb_menu = "m";
         lang = "eng";
         lang_filter_sub = true;
         screenshot_dir = "${config.xdg.userDirs.pictures}/screenshots";
@@ -73,25 +67,32 @@ _: {
         target = "jellyfin-mpv-shim/script-opts/uosc.conf";
       };
 
-      jellyfin-mpv-shim-scripts-crop = {
-        source = "${self.inputs.mpv-scripts}/scripts/crop.lua";
-        target = "jellyfin-mpv-shim/scripts/crop.lua";
+      jellyfin-mpv-shim-scripts-mpvcut = {
+        source = ./mpvcut.lua;
+        target = "jellyfin-mpv-shim/scripts/mpvcut.lua";
       };
-      jellyfin-mpv-shim-scripts-encode = {
-        source = "${self.inputs.mpv-scripts}/scripts/encode.lua";
-        target = "jellyfin-mpv-shim/scripts/encode.lua";
+      jellyfin-mpv-shim-scripts-jfbookmarks = {
+        source = ./jfbookmarks.lua;
+        target = "jellyfin-mpv-shim/scripts/jfbookmarks.lua";
       };
-      jellyfin-mpv-shim-scripts-encode-webm-conf = {
-        source = ./encode_webm.conf;
-        target = "jellyfin-mpv-shim/script-opts/encode_webm.conf";
+      jellyfin-mpv-shim-mpvcut-conf = {
+        text = ''
+          save_directory=${config.xdg.userDirs.videos}/clips
+          ffmpeg=${pkgs.ffmpeg}/bin/ffmpeg
+          profiles=copy,mp4
+          vaapi_device=/dev/dri/renderD128
+          crf=20
+          preset=medium
+          qp=22
+          audio_bitrate=192k
+        '';
+        target = "jellyfin-mpv-shim/script-opts/mpvcut.conf";
       };
-      jellyfin-mpv-shim-scripts-encode-slice-conf = {
-        source = ./encode_slice.conf;
-        target = "jellyfin-mpv-shim/script-opts/encode_slice.conf";
-      };
-      jellyfin-mpv-shim-crop-conf = {
-        source = ./crop.conf;
-        target = "jellyfin-mpv-shim/script-opts/crop.conf";
+      jellyfin-mpv-shim-jfbookmarks-conf = {
+        text = ''
+          store_file=${config.xdg.dataHome}/jellyfin-mpv-shim/bookmarks.json
+        '';
+        target = "jellyfin-mpv-shim/script-opts/jfbookmarks.conf";
       };
     };
   };
