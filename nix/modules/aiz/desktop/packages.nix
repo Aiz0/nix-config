@@ -44,7 +44,6 @@ _: {
       deno
       pnpm
       pakku
-      opencode-desktop
       crush
     ];
   };
