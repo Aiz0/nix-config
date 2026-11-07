@@ -13,6 +13,7 @@
       self.nixosModules.default
       self.nixosModules.frieren
       self.nixosModules.desktop
+      self.nixosModules.monoMic
       self.nixosModules.podman
       self.nixosModules.amd-cpu
       self.nixosModules.amd-gpu

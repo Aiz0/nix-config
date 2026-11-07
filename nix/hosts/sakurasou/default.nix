@@ -13,6 +13,7 @@
       self.nixosModules.default
       self.nixosModules.sakurasou
       self.nixosModules.desktop
+      self.nixosModules.monoMic
       self.nixosModules.podman
       self.nixosModules.qbittorrent
       self.nixosModules.amd-cpu

@@ -18,6 +18,7 @@
         imports = [
           self.homeModules.aiz
           self.homeModules.aizDesktop
+          self.homeModules.monoMic
           self.homeModules.aizSakurasou
         ];
       };
