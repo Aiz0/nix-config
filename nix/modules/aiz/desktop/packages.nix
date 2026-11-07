@@ -43,7 +43,6 @@ _: {
       deno
       pnpm
       pakku
-      crush
     ];
   };
 }
