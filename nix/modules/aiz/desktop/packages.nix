@@ -26,7 +26,6 @@ _: {
       # audacity
       ffmpeg
       imagemagick
-      easyeffects
 
       # chat
       element-desktop
