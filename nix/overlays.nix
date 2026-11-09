@@ -1,6 +1,8 @@
 _: {
   flake.overlays = {
-    default = _final: prev: {
+    default = final: prev: {
+      overmix = final.callPackage ./pkgs/_overmix.nix {};
+
       # https://github.com/NixOS/nixpkgs/issues/575192
 
       aggregateModules = modules:
