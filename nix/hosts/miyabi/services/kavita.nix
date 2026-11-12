@@ -8,7 +8,8 @@ _: {
     services.kavita = {
       enable = true;
       dataDir = "/var/lib/kavita";
-      tokenKeyFile = config.sops.secrets.kavita-token-key.path;
+      settings.TokenKey = "@token_key@";
+      credentials.token_key = config.sops.secrets.kavita-token-key.path;
     };
     myBackup.paths = [
       "${config.services.kavita.dataDir}/config/backups"
