@@ -16,6 +16,7 @@ _: {
       };
 
       mpvBindings = {
+        "MBTN_RIGHT" = "cycle pause";
         "shift+x" = "set sub-delay 0";
 
         # clipping (mpvcut.lua)
