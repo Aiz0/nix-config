@@ -34,10 +34,8 @@ _: {
           wallpaper = {
             fill_mode = "crop";
           };
-          output = {
-            scale = lib.mkDefault 1.0;
-          };
         };
+        output.scale = lib.mkDefault 1.0;
       };
       cursorTheme = {
         package = pkgs.posy-cursors;
