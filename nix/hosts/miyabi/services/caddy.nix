@@ -25,7 +25,7 @@ _: {
 
         package = pkgs.caddy.withPlugins {
           plugins = ["github.com/tailscale/caddy-tailscale@v0.0.0-20250508175905-642f61fea3cc"];
-          hash = "sha256-/ZXdweKxPSMAEQNcTD3LYGENOIVOZdEJ10vvpuRjnXE=";
+          hash = "sha256-ULN+0OqfmzX9hrKwsa2A2bRFviiusHOtXxVwICy+tMI=";
         };
       };
 
