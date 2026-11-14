@@ -78,11 +78,17 @@ _: {
 
         # Idle
         idle = {
-          behavior_order = ["lock"];
+          pre_action_fade_seconds = 0;
+          behavior_order = ["lock" "screen_off"];
           behavior = {
             lock = {
               timeout = 300;
               action = "lock";
+              enabled = true;
+            };
+            screen_off = {
+              timeout = 600;
+              action = "screen_off";
               enabled = true;
             };
           };
