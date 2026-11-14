@@ -88,10 +88,18 @@ in
     postPatch = ''
       substituteInPlace src/gpu/GpuInstance.cpp \
         --replace-fail "wgpuDeviceSetUncapturedErrorCallback(device->Get(), onDeviceError, nullptr /* pUserData */);" "(void)onDeviceError;"
+
+      substituteInPlace interface/gui/viewer/colorManager.cpp \
+        --replace-fail "vector<ColorProfile> get_x11_icc(){" "vector<ColorProfile> get_x11_icc(){
+		if( !QX11Info::isPlatformX11() )
+			return {};"
     '';
 
     postInstall = ''
       install -Dm644 ../license.txt $out/share/licenses/overmix/license.txt
+
+      install -Dm644 ${./overmix.svg} $out/share/icons/hicolor/scalable/apps/overmix.svg
+      install -Dm644 ${./overmix.desktop} $out/share/applications/overmix.desktop
     '';
 
     meta = with lib; {

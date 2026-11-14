@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Overmix
+GenericName=Image Stitcher
+Comment=Stitch anime screenshots together
+Exec=Overmix %F
+Icon=overmix
+Terminal=false
+Categories=Graphics;2DGraphics;Photography;
+MimeType=image/png;image/jpeg;image/webp;
+Keywords=image;stitch;screenshot;anime;
+StartupWMClass=Overmix
