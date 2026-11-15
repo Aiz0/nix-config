@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.desktop = {pkgs, ...}: {
+  flake.nixosModules.desktop = _: {
     boot = {
       # "Silent boot"
       consoleLogLevel = 0;
@@ -14,12 +14,6 @@ _: {
       # It's still possible to open the bootloader list by pressing any key
       # It will just not appear on screen unless a key is pressed
       loader.timeout = 0;
-
-      plymouth = {
-        enable = true;
-        themePackages = [pkgs.mikuboot];
-        theme = "mikuboot";
-      };
     };
   };
 }
