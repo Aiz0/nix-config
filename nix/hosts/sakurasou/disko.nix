@@ -31,7 +31,7 @@ _: {
               content = {
                 type = "luks";
                 name = "crypted";
-                settings.crypttabExtraOpts = ["fido2-device=auto"];
+                enrollFido2 = true;
                 content = {
                   type = "btrfs";
                   extraArgs = ["-f"];
