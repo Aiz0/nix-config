@@ -86,13 +86,13 @@ in
     ];
 
     postPatch = ''
-      substituteInPlace src/gpu/GpuInstance.cpp \
-        --replace-fail "wgpuDeviceSetUncapturedErrorCallback(device->Get(), onDeviceError, nullptr /* pUserData */);" "(void)onDeviceError;"
+            substituteInPlace src/gpu/GpuInstance.cpp \
+              --replace-fail "wgpuDeviceSetUncapturedErrorCallback(device->Get(), onDeviceError, nullptr /* pUserData */);" "(void)onDeviceError;"
 
-      substituteInPlace interface/gui/viewer/colorManager.cpp \
-        --replace-fail "vector<ColorProfile> get_x11_icc(){" "vector<ColorProfile> get_x11_icc(){
-		if( !QX11Info::isPlatformX11() )
-			return {};"
+            substituteInPlace interface/gui/viewer/colorManager.cpp \
+              --replace-fail "vector<ColorProfile> get_x11_icc(){" "vector<ColorProfile> get_x11_icc(){
+      		if( !QX11Info::isPlatformX11() )
+      			return {};"
     '';
 
     postInstall = ''
