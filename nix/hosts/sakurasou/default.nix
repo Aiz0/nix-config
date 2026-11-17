@@ -6,6 +6,7 @@
   config.flake.nixosConfigurations.sakurasou = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     modules = [
+      inputs.determinate.nixosModules.default
       inputs.disko.nixosModules.disko
       inputs.niri.nixosModules.niri
       inputs.sops-nix.nixosModules.sops
