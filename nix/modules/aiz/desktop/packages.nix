@@ -38,6 +38,7 @@ _: {
       bottles
       protonplus
       r2modman
+      gale
 
       # Dev
       nodejs
