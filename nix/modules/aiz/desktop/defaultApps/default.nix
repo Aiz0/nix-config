@@ -1,5 +1,6 @@
 _: {
   flake.homeModules.aizDesktop = {
+    self,
     config,
     lib,
     pkgs,
@@ -7,6 +8,7 @@ _: {
   }: let
     cfg = config.myHome.profiles.defaultApps;
     mimeTypes = import ./_mimeTypes.nix;
+    luciole = self.inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
   in {
     options.myHome.profiles.defaultApps = {
       audioPlayer = {
@@ -40,16 +42,13 @@ _: {
       fileManager = {
         package = lib.mkOption {
           type = lib.types.package;
-          default = pkgs.kdePackages.dolphin;
+          default = luciole;
           description = "The default file manager package.";
         };
 
         exec = lib.mkOption {
           type = lib.types.str;
-          default =
-            if cfg.fileManager.package == pkgs.kdePackages.dolphin
-            then lib.getExe' cfg.fileManager.package "dolphin"
-            else lib.getExe cfg.fileManager.package;
+          default = lib.getExe cfg.fileManager.package;
           description = "The executable path for the default file manager.";
         };
       };

@@ -2,12 +2,8 @@ _: {
   flake.homeModules.aizDesktop = {pkgs, ...}: {
     # TODO: think about if certain stuff should be in separate modules
     home.packages = with pkgs; [
-      kdePackages.dolphin
-      kdePackages.kservice
-      kdePackages.baloo-widgets
-      kdePackages.baloo
       kdePackages.ark
-      kdePackages.ffmpegthumbs
+      kdePackages.kservice
       kdePackages.qtsvg
 
       seahorse
