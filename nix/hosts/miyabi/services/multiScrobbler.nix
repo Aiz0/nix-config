@@ -28,9 +28,8 @@ _: {
       ports = [
         "${toString cfg.port}:9078"
       ];
+      user = "${lib.toString UID}:${lib.toString GID}";
       environment = {
-        "PGID" = "1001";
-        "PUID" = "1001";
         "TZ" = config.time.timeZone;
       };
       environmentFiles = [
