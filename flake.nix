@@ -13,6 +13,14 @@
       url = "github:nix-community/home-manager/master";
     };
 
+    albedo = {
+      url = "git+https://tangled.org/okami.mom/albedo";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.home-manager.follows = "home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
+
     niri = {
       url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
