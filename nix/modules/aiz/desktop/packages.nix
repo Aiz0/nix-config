@@ -2,6 +2,8 @@ _: {
   flake.homeModules.aizDesktop = {pkgs, ...}: {
     # TODO: think about if certain stuff should be in separate modules
     home.packages = with pkgs; [
+      wl-clipboard-rs
+
       kdePackages.ark
       kdePackages.kservice
       kdePackages.qtsvg
