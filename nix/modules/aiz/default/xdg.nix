@@ -49,6 +49,7 @@ _: {
       _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=${config.xdg.configHome}/java";
       # Claude still not work, or whatever zed it is doing.
       CLAUDE_CONFIG_DIR = "${config.xdg.configHome}/claude";
+      CARGO_HOME = "${config.xdg.dataHome}/cargo";
     };
   };
 }

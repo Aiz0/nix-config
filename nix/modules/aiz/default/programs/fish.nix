@@ -7,5 +7,6 @@ _: {
         function fish_title; end
       '';
     };
+    programs.man.generateCaches = false;
   };
 }
