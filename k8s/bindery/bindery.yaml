@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bindery
+  namespace: bindery
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bindery
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bindery
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+        runAsUser: 872
+        runAsGroup: 872
+      containers:
+        - name: bindery
+          image: ghcr.io/vavallee/bindery:latest@sha256:b3aeb2859de6d4b1cb47a56aaba0b92ccc5493c22e8a8765a6efa50cc14db48e
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - NET_RAW
+          env:
+            - name: BINDERY_PUID
+              value: "872"
+            - name: BINDERY_PGID
+              value: "872"
+            - name: TZ
+              value: Europe/Stockholm
+          ports:
+            - name: http
+              containerPort: 8787
+              hostPort: 8787
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 30
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: books
+              mountPath: /books
+            - name: downloads
+              mountPath: /downloads
+      volumes:
+        - name: config
+          hostPath:
+            path: /var/lib/bindery
+            type: Directory
+        - name: books
+          hostPath:
+            path: /mnt/data/media/bindery
+            type: Directory
+        - name: downloads
+          hostPath:
+            path: /mnt/data/downloads/bindery
+            type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bindery
+  namespace: bindery
+spec:
+  selector:
+    app.kubernetes.io/name: bindery
+  ports:
+    - name: http
+      port: 8787
+      targetPort: http

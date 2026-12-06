@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# Whole-tree apply for the pre-Flux cutover: kubectl apply -k k8s
+# Flux will instead target each application directory on its own.
+resources:
+  - namespaces
+  - arr
+  - bindery
+  - chaptarr
+  - multi-scrobbler

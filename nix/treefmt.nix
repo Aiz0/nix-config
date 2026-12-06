@@ -11,6 +11,7 @@ _: {
       };
       settings.excludes = [
         "secrets/**"
+        "k8s/secrets/**"
         "nix/modules/aiz/desktop/skills/google/**"
       ];
     };

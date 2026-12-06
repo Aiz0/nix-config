@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: soularr
+  namespace: arr
+spec:
+  replicas: 1
+  # One writable directory holds the application state.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: soularr
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: soularr
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+        # Same identity the Podman container used: slskd's uid, media's gid.
+        runAsUser: 981
+        runAsGroup: 900
+      containers:
+        - name: soularr
+          image: docker.io/mrusse08/soularr:latest@sha256:61ee506de5fb1447f3abd4a5a47e2537fad152ddf8c7e0392a36ef00b4f1c3d9
+          # Podman ran this container with --umask=002 so files in slskd's
+          # completed dir stay group-writable for Lidarr. Kubernetes has no
+          # umask setting, so set it in a wrapper before exec'ing the image's
+          # entrypoint (tini).
+          command:
+            - /usr/bin/sh
+            - -c
+            - "umask 002 && exec /usr/bin/tini -g -- /app/run.sh"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - NET_RAW
+          env:
+            - name: TZ
+              value: Europe/Stockholm
+            - name: SCRIPT_INTERVAL
+              value: "3600"
+            - name: WEBUI_ENABLED
+              value: "true"
+          ports:
+            - name: webui
+              containerPort: 8265
+              # Keeps the LAN port the Podman container published.
+              hostPort: 8265
+          startupProbe:
+            tcpSocket:
+              port: webui
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket:
+              port: webui
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: webui
+            periodSeconds: 30
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          volumeMounts:
+            - name: config
+              mountPath: /data
+            - name: downloads
+              mountPath: /downloads
+      volumes:
+        - name: config
+          hostPath:
+            path: /var/lib/soularr
+            type: Directory
+        # slskd's completed downloads, shared with Lidarr's import path.
+        - name: downloads
+          hostPath:
+            path: /mnt/data/downloads/soulseek/completed
+            type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: soularr
+  namespace: arr
+spec:
+  selector:
+    app.kubernetes.io/name: soularr
+  ports:
+    - name: webui
+      port: 8265
+      targetPort: webui

@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chaptarr
+  namespace: chaptarr
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: chaptarr
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: chaptarr
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: chaptarr
+          image: docker.io/chaptarr/chaptarr:latest@sha256:bacb27cc04abe1900412df45ad5ad4e392368fe3e783012824b2ad768c72daa1
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - NET_RAW
+          env:
+            # The image starts as root and drops to PUID/PGID, as it did under
+            # Podman, so the container user stays unset here.
+            - name: PUID
+              value: "879"
+            - name: PGID
+              value: "879"
+            - name: TZ
+              value: Europe/Stockholm
+          ports:
+            - name: http
+              containerPort: 8789
+              hostPort: 8789
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 30
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: audiobooks
+              mountPath: /audiobooks
+            - name: ebooks
+              mountPath: /ebooks
+            - name: downloads
+              mountPath: /downloads
+      volumes:
+        - name: config
+          hostPath:
+            path: /var/lib/chaptarr
+            type: Directory
+        - name: audiobooks
+          hostPath:
+            path: /mnt/data/media/audiobooks/chaptarr
+            type: Directory
+        - name: ebooks
+          hostPath:
+            path: /mnt/data/media/ebooks/chaptarr
+            type: Directory
+        - name: downloads
+          hostPath:
+            path: /mnt/data/downloads/chaptarr
+            type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chaptarr
+  namespace: chaptarr
+spec:
+  selector:
+    app.kubernetes.io/name: chaptarr
+  ports:
+    - name: http
+      port: 8789
+      targetPort: http

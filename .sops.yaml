@@ -22,6 +22,7 @@ creation_rules:
           - *host_miyabi
           - *host_sakurasou
   - path_regex: ^k8s/secrets/.*\.(yaml|env|ini)$
+    encrypted_regex: ^(data|stringData)$
     key_groups:
       - age:
           - *user_aiz_frieren
