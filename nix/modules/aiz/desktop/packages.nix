@@ -10,8 +10,6 @@ _: {
 
       seahorse
 
-      proton-vpn
-
       spotify
       freetube
       nur.repos.Ev357.helium
