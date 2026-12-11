@@ -22,6 +22,9 @@ _: {
         Address = "0.0.0.0";
         BaseURL = "https://${config.mySnippets.tailnet.networkMap.navidrome.vHost}";
         ListenBrainz.BaseURL = "https://${config.mySnippets.tailnet.networkMap.multiScrobbler.vHost}/1/";
+
+        # purge deleted on a full scan so i don't end up with ghost tracks
+        Scanner.PurgeMissing = "full";
       };
     };
 
