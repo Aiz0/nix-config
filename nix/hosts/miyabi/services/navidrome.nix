@@ -21,6 +21,8 @@ _: {
         # Make it accessible via the tailnet
         Address = "0.0.0.0";
         baseURL = "https://${config.mySnippets.tailnet.networkMap.navidrome.vHost}";
+        BaseURL = "https://${config.mySnippets.tailnet.networkMap.navidrome.vHost}";
+        ListenBrainz.BaseURL = "https://${config.mySnippets.tailnet.networkMap.multiScrobbler.vHost}/1/";
       };
     };
 
