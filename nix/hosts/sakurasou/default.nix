@@ -16,8 +16,6 @@
       self.nixosModules.monoMic
       self.nixosModules.podman
       self.nixosModules.qbittorrent
-      self.nixosModules.amd-cpu
-      self.nixosModules.amd-gpu
       self.nixosModules.aiz
     ];
     specialArgs = {inherit self;};

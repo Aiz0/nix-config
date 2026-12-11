@@ -15,8 +15,6 @@
       self.nixosModules.desktop
       self.nixosModules.monoMic
       self.nixosModules.podman
-      self.nixosModules.amd-cpu
-      self.nixosModules.amd-gpu
       self.nixosModules.framework-laptop13
       self.nixosModules.framework-laptop13-amd-ai-300
       self.nixosModules.keyd-colemak
