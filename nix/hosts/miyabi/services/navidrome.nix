@@ -20,13 +20,15 @@ _: {
         };
         # Make it accessible via the tailnet
         Address = "0.0.0.0";
-        baseURL = "https://${config.mySnippets.tailnet.networkMap.navidrome.vHost}";
         BaseURL = "https://${config.mySnippets.tailnet.networkMap.navidrome.vHost}";
         ListenBrainz.BaseURL = "https://${config.mySnippets.tailnet.networkMap.multiScrobbler.vHost}/1/";
       };
     };
 
     systemd = {
+      # Required so the library isn't captured pre-mount
+      services.navidrome.unitConfig.RequiresMountsFor = [cfg.musicFolder];
+
       tmpfiles.rules = [
         "d ${config.services.navidrome.settings.Backup.Path} 0700 navidrome navidrome"
       ];
