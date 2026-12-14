@@ -32,6 +32,11 @@ _: {
                 type = "luks";
                 name = "crypted";
                 enrollFido2 = true;
+
+                settings = {
+                  crypttabExtraOpts = [];
+                };
+
                 content = {
                   type = "btrfs";
                   extraArgs = ["-f"];
