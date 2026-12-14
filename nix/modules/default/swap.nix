@@ -1,16 +1,30 @@
-# TODO: update this to Aly's hoenn swap module
-# when i try facter
 _: {
-  flake.nixosModules.default = let
-    # TODO: I didn't wanna add options at the moment so everything uses the default
+  flake.nixosModules.default = {
+    config,
+    lib,
+    ...
+  }: let
     defaultSwapSizeMiB = 8192;
+    kibibytesPerMebibyte = 1024;
+    memoryDevices = config.hardware.facter.report.smbios.memory_device or [];
+    installedMemoryKiB =
+      lib.foldl' (
+        total: device: total + (device.size or 0)
+      )
+      0
+      memoryDevices;
+    installedMemoryMiB = builtins.div installedMemoryKiB kibibytesPerMebibyte;
+    swapSizeMiB =
+      if installedMemoryMiB > 0
+      then installedMemoryMiB
+      else defaultSwapSizeMiB;
   in {
+    # No randomEncryption because root should already be LUKS
     swapDevices = [
       {
-        device = "/.swap";
-        priority = 0;
-        randomEncryption.enable = true;
-        size = defaultSwapSizeMiB;
+        device = "/swapfile";
+        size = swapSizeMiB;
+        priority = 10;
       }
     ];
   };
