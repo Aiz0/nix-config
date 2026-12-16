@@ -4,6 +4,9 @@ _: {
       curl
       wget
 
+      # github
+      gh
+
       # archives
       zip
       unzip
