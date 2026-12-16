@@ -21,6 +21,13 @@
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
+    tg = {
+      url = "git+https://tangled.org/aly.codes/tg";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
+
     niri = {
       url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -71,6 +78,7 @@
       "https://vicinae.cachix.org"
       "https://install.determinate.systems"
       "https://noctalia.cachix.org"
+      "https://tg.cachix.org"
     ];
 
     extra-trusted-public-keys = [
@@ -78,6 +86,7 @@
       "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
       "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "tg.cachix.org-1:e2ux5xNOJcVN2s4iA0+Q1Ptc50scVTx63EDRr8S6B+Q="
     ];
   };
 
