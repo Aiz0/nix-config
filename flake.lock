@@ -53,6 +53,26 @@
         "type": "github"
       }
     },
+    "colibri": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797413459,
+        "narHash": "sha256-Uf9YjlBYOdEPXACIlIyqvar6Ap0RPoV68y7FnDhGOg8=",
+        "owner": "colibri-social",
+        "repo": "colibri.social",
+        "rev": "e31d668f38146f0176f09bd02230f3b116cbc090",
+        "type": "github"
+      },
+      "original": {
+        "owner": "colibri-social",
+        "repo": "colibri.social",
+        "type": "github"
+      }
+    },
     "determinate": {
       "inputs": {
         "determinate-nixd-aarch64-darwin": "determinate-nixd-aarch64-darwin",
@@ -806,6 +826,7 @@
     "root": {
       "inputs": {
         "albedo": "albedo",
+        "colibri": "colibri",
         "determinate": "determinate",
         "disko": "disko",
         "flake-parts": "flake-parts_2",

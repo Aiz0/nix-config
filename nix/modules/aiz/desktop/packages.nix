@@ -1,4 +1,4 @@
-_: {
+{inputs, ...}: {
   flake.homeModules.aizDesktop = {pkgs, ...}: {
     # TODO: think about if certain stuff should be in separate modules
     home.packages = with pkgs; [
@@ -25,6 +25,7 @@ _: {
       imagemagick
 
       # chat
+      inputs.colibri.packages.${pkgs.stdenv.hostPlatform.system}.default
       element-desktop
       signal-desktop
 
