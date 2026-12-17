@@ -7,7 +7,6 @@ _: {
     ...
   }: let
     cfg = config.myHome.profiles.defaultApps;
-    mimeTypes = import ./_mimeTypes.nix;
     luciole = self.inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
   in {
     options.myHome.profiles.defaultApps = {
@@ -159,66 +158,26 @@ _: {
         };
       };
 
-      xdg = {
-        mimeApps = {
-          enable = true;
+      xdg.mimeApps = {
+        enable = true;
 
-          defaultApplications = let
-            mkDefaults = files: desktopFile: lib.genAttrs files (_: [desktopFile]);
-            audioTypes =
-              mkDefaults mimeTypes.audioFiles
-              "defaultAudioPlayer.desktop";
+        # Extract each package's own MimeType associations in this priority order.
+        defaultApplicationPackages = lib.unique (with cfg; [
+          imageViewer.package
+          pdfViewer.package
+          webBrowser.package
+          fileManager.package
+          audioPlayer.package
+          videoPlayer.package
+          editor.package
+        ]);
 
-            browserTypes =
-              mkDefaults mimeTypes.browserFiles
-              "defaultWebBrowser.desktop";
-
-            documentTypes =
-              mkDefaults mimeTypes.documentFiles
-              "defaultPdfViewer.desktop";
-
-            editorTypes =
-              mkDefaults mimeTypes.editorFiles
-              "defaultEditor.desktop";
-
-            folderTypes = {"inode/directory" = "defaultFileManager.desktop";};
-
-            imageTypes =
-              mkDefaults mimeTypes.imageFiles
-              "defaultImageViewer.desktop";
-
-            videoTypes =
-              mkDefaults mimeTypes.videoFiles
-              "defaultVideoPlayer.desktop";
-          in
-            audioTypes
-            // browserTypes
-            // documentTypes
-            // editorTypes
-            // folderTypes
-            // imageTypes
-            // videoTypes;
-        };
-
-        desktopEntries = let
-          mkDefaultEntry = name: exec: {
-            exec = "${exec} %U";
-            icon = "${builtins.baseNameOf exec}";
-            name = "Default ${name}";
-            terminal = false;
-
-            settings = {
-              NoDisplay = "true";
-            };
-          };
-        in {
-          defaultAudioPlayer = mkDefaultEntry "Audio Player" cfg.audioPlayer.exec;
-          defaultEditor = mkDefaultEntry "Editor" cfg.editor.exec;
-          defaultFileManager = mkDefaultEntry "File Manager" cfg.fileManager.exec;
-          defaultImageViewer = mkDefaultEntry "Image Viewer" cfg.imageViewer.exec;
-          defaultPdfViewer = mkDefaultEntry "PDF Viewer" cfg.pdfViewer.exec;
-          defaultVideoPlayer = mkDefaultEntry "Video Player" cfg.videoPlayer.exec;
-          defaultWebBrowser = mkDefaultEntry "Web Browser" cfg.webBrowser.exec;
+        # Types the editor doesn't declare in its desktop file.
+        defaultApplications = {
+          "application/json" = ["dev.zed.Zed.desktop"];
+          "application/x-shellscript" = ["dev.zed.Zed.desktop"];
+          "text/markdown" = ["dev.zed.Zed.desktop"];
+          "text/x-python" = ["dev.zed.Zed.desktop"];
         };
       };
     };
