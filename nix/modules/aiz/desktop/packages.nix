@@ -1,8 +1,24 @@
 {inputs, ...}: {
-  flake.homeModules.aizDesktop = {pkgs, ...}: {
+  flake.homeModules.aizDesktop = {
+    config,
+    pkgs,
+    ...
+  }: let
+    luciole = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  in {
     # TODO: think about if certain stuff should be in separate modules
     home.packages = with pkgs; [
       wl-clipboard-rs
+
+      # default apps
+      ghostty
+      helix
+      luciole
+      mpv
+      oculante
+      papers
+      zed-editor
+      config.programs.zen-browser.finalPackage
 
       kdePackages.ark
       kdePackages.kservice
