@@ -9,7 +9,10 @@ _: {
         shfmt.enable = true;
         statix.enable = true;
       };
-      settings.excludes = ["secrets/**"];
+      settings.excludes = [
+        "secrets/**"
+        "nix/modules/aiz/desktop/skills/google/**"
+      ];
     };
   };
 }
