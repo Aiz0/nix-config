@@ -8,7 +8,7 @@
     modules = [
       inputs.determinate.nixosModules.default
       inputs.disko.nixosModules.disko
-      inputs.niri.nixosModules.niri
+      self.nixosModules.niri
       inputs.sops-nix.nixosModules.sops
       self.nixosModules.default
       self.nixosModules.sakurasou

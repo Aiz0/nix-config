@@ -1,0 +1,149 @@
+// Niri configuration managed in nix/modules/niri/config.kdl.
+// Monitor output blocks are generated into $XDG_CONFIG_HOME/niri/monitors.kdl.
+
+input {
+    keyboard {
+        repeat-delay 275
+        repeat-rate 40
+    }
+
+    touchpad {
+        natural-scroll
+        dwt
+        click-method "clickfinger"
+        scroll-factor 0.3
+    }
+}
+
+binds {
+    // Applications and session
+    Mod+Return { spawn "ghostty"; }
+    Mod+P { spawn "zen-beta"; }
+    Mod+Shift+P { spawn "zen-beta" "--private-window"; }
+    Mod+Space { spawn "vicinae" "toggle"; }
+    Mod+Shift+Space { spawn "vicinae" "vicinae://launch/wm/switch-windows"; }
+    Mod+Z { spawn "zeditor"; }
+    Mod+Escape { spawn "loginctl" "lock-session"; }
+
+    // Screenshots
+    Mod+D { screenshot-window; }
+    Mod+Shift+D { screenshot-screen; }
+    Mod+Ctrl+D { screenshot; }
+
+    // Media and brightness
+    XF86AudioRaiseVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+"; }
+    XF86AudioLowerVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
+    XF86AudioMute { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86MonBrightnessUp { spawn "brightnessctl" "set" "+5%"; }
+    XF86MonBrightnessDown { spawn "brightnessctl" "set" "5%-"; }
+
+    // Focus
+    Mod+M { focus-column-left; }
+    Mod+I { focus-column-right; }
+    Mod+N { focus-window-down; }
+    Mod+E { focus-window-up; }
+    Mod+Tab { focus-window-down-or-column-right; }
+    Mod+Shift+Tab { focus-window-up-or-column-left; }
+    Mod+Ctrl+M { focus-monitor-left; }
+    Mod+Ctrl+I { focus-monitor-right; }
+    Mod+Ctrl+N { focus-monitor-down; }
+    Mod+Ctrl+E { focus-monitor-up; }
+    Mod+l { focus-workspace-down; }
+    Mod+U { focus-workspace-up; }
+
+    // Move
+    Mod+Shift+M { move-column-left; }
+    Mod+Shift+I { move-column-right; }
+    Mod+Shift+N { move-window-down; }
+    Mod+Shift+E { move-window-up; }
+    Mod+Shift+Ctrl+M { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+I { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+N { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+E { move-column-to-monitor-up; }
+    Mod+Shift+L { move-column-to-workspace-down; }
+    Mod+Shift+U { move-column-to-workspace-up; }
+    Mod+Page_Down { move-column-to-workspace-down; }
+    Mod+Page_Up { move-column-to-workspace-up; }
+    Mod+Shift+Ctrl+Alt+M { move-workspace-to-monitor-left; }
+    Mod+Shift+Ctrl+Alt+I { move-workspace-to-monitor-right; }
+    Mod+Shift+Ctrl+Alt+N { move-workspace-to-monitor-down; }
+    Mod+Shift+Ctrl+Alt+E { move-workspace-to-monitor-up; }
+    Mod+Alt+Page_Down { move-workspace-down; }
+    Mod+Alt+L { move-workspace-down; }
+    Mod+Alt+Page_Up { move-workspace-up; }
+    Mod+Alt+U { move-workspace-up; }
+
+    // Columns and layout
+    Mod+Comma { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Left { set-column-width "-10%"; }
+    Mod+Right { set-column-width "+10%"; }
+    Mod+Up { set-window-height "-10%"; }
+    Mod+Down { set-window-height "+10%"; }
+    Mod+V { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    // Window and session
+    Mod+W { close-window; }
+    Mod+Shift+Q { quit; }
+    Mod+Alt+Escape { toggle-keyboard-shortcuts-inhibit; }
+}
+
+layout {
+    gaps 8
+
+    struts {
+        left 4
+        right 4
+        top 4
+        bottom 4
+    }
+
+    default-column-width { proportion 0.5; }
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    focus-ring {
+        width 4
+        active-color "#7fc8ff"
+        inactive-color "#505050"
+    }
+
+    shadow {
+        on
+    }
+}
+
+window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
+}
+
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
+
+spawn-at-startup "noctalia"
+
+screenshot-path "~/user/pictures/screenshots/niri %Y-%m-%d %H-%M-%S.png"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+clipboard {
+    disable-primary
+}
+
+prefer-no-csd
