@@ -1,10 +1,13 @@
 _: {
   flake.homeModules.aizDesktop = {
+    self,
     config,
     pkgs,
     lib,
     ...
-  }: {
+  }: let
+    luciole = self.inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  in {
     services = {
       gnome-keyring.enable = true;
     };
@@ -21,33 +24,28 @@ _: {
             "gnome"
           ];
           "org.freedesktop.impl.portal.Settings" = "gtk";
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "luciole"
+            "gtk"
+          ];
         };
         niri = {
           default = [
             "gtk"
             "gnome"
           ];
-          "org.freedesktop.impl.portal.FileChooser" = "kde";
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "luciole"
+            "gtk"
+          ];
         };
       };
     };
     xdg.portal.extraPortals = [
+      luciole
       pkgs.xdg-desktop-portal-gtk
       pkgs.xdg-desktop-portal-gnome
-      pkgs.kdePackages.xdg-desktop-portal-kde
     ];
-
-    # fix for setting filechooser portal to kde causing a startup delay.
-    xdg.configFile."portal-kde/qt6ct/qt6ct.conf".source = pkgs.runCommand "qt6ct-portal.conf" {} ''
-      sed -E 's/^standard_dialogs[[:space:]]*=.*/standard_dialogs=default/' ${config.xdg.configFile."qt6ct/qt6ct.conf".source} > $out
-    '';
-    xdg.configFile."portal-kde/user-dirs.dirs".source = config.xdg.configFile."user-dirs.dirs".source;
-    xdg.configFile."systemd/user/plasma-xdg-desktop-portal-kde.service.d/10-no-portal-theme.conf".text = ''
-      [Service]
-      Environment=QT_QPA_PLATFORMTHEME=qt6ct
-      Environment=XDG_CONFIG_HOME=${config.xdg.configHome}/portal-kde
-      Environment=XDG_CONFIG_DIRS=${config.xdg.configHome}:/etc/xdg
-    '';
 
     programs.niri.package = pkgs.niri-unstable;
     programs.niri.settings = {
