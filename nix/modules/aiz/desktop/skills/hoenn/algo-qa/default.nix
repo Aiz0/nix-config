@@ -3,6 +3,5 @@ _: let
 in {
   flake.homeModules.aizDesktop = {
     programs.albedo.skills."algo-qa" = skillSource;
-    programs.crush.skills."algo-qa" = skillSource;
   };
 }

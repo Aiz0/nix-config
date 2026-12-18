@@ -3,6 +3,5 @@ _: let
 in {
   flake.homeModules.aizDesktop = {
     programs.albedo.skills."gh-cli" = skillSource;
-    programs.crush.skills."gh-cli" = skillSource;
   };
 }
