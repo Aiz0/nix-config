@@ -2,7 +2,6 @@ _: {
   flake.nixosModules.miyabi = {
     config,
     lib,
-    pkgs,
     self,
     ...
   }: {
@@ -26,10 +25,10 @@ _: {
           [
             "/etc/nixos"
             "/var/lib/nixos"
-            # k3s SQLite state is not safe to copy while k3s holds it open;
-            # backupPrepareCommand makes a consistent snapshot, and the
-            # cluster identity files restore access to it.
-            "/var/lib/rancher/k3s/server/backup/state.db"
+            # k3s embedded etcd snapshots (created below) plus the cluster
+            # identity files. etcd snapshots are encrypted with server/token,
+            # so a restore needs the same token.
+            "/var/lib/rancher/k3s/server/db/snapshots"
             "/var/lib/rancher/k3s/server/cred"
             "/var/lib/rancher/k3s/server/tls"
             "/var/lib/rancher/k3s/server/token"
@@ -39,17 +38,11 @@ _: {
           "**/*.log"
           "**/cache"
         ];
-        # To restore: stop k3s, replace server/db/state.db with the snapshot
-        # (removing state.db-wal and state.db-shm), restore cred, tls, and
-        # token, then start k3s.
+        # Take a fresh embedded etcd snapshot before each restic run and keep
+        # the local snapshot directory small; restic archives the snapshots.
         backupPrepareCommand = ''
-          ${pkgs.coreutils}/bin/rm -rf /var/lib/rancher/k3s/server/backup
-          ${pkgs.coreutils}/bin/install -d -m 0700 /var/lib/rancher/k3s/server/backup
-          ${pkgs.sqlite}/bin/sqlite3 /var/lib/rancher/k3s/server/db/state.db \
-            ".backup '/var/lib/rancher/k3s/server/backup/state.db'"
-        '';
-        backupCleanupCommand = ''
-          ${pkgs.coreutils}/bin/rm -rf /var/lib/rancher/k3s/server/backup
+          ${config.services.k3s.package}/bin/k3s etcd-snapshot save &&
+          ${config.services.k3s.package}/bin/k3s etcd-snapshot prune --snapshot-retention 5
         '';
         pruneOpts = [
           "--keep-daily 7"
