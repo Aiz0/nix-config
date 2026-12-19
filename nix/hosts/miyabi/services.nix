@@ -30,6 +30,16 @@ _: {
             vHost = "bazarr.${config.mySnippets.tailnet.name}";
           };
 
+          bindery = {
+            port = 8787;
+            vHost = "bindery.${config.mySnippets.tailnet.name}";
+          };
+
+          chaptarr = {
+            port = 8789;
+            vHost = "chaptarr.${config.mySnippets.tailnet.name}";
+          };
+
           jellyfin = {
             port = 8096;
             vHost = "jellyfin.${config.mySnippets.tailnet.name}";
@@ -109,6 +119,11 @@ _: {
           slskd = {
             port = 5030;
             vHost = "slskd.${config.mySnippets.tailnet.name}";
+          };
+
+          soularr = {
+            port = 8265;
+            vHost = "soularr.${config.mySnippets.tailnet.name}";
           };
         };
       };
