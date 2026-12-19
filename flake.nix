@@ -14,7 +14,7 @@
     };
 
     albedo = {
-      url = "git+https://tangled.org/okami.mom/albedo";
+      url = "git+https://tangled.org/aiz.moe/albedo?ref=feat/synthetic-provider";
       inputs.flake-parts.follows = "flake-parts";
       inputs.home-manager.follows = "home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
