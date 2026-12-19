@@ -2,6 +2,7 @@ _: {
   perSystem = {pkgs, ...}: {
     devShells.default = pkgs.mkShell {
       packages = [
+        pkgs.age
         pkgs.git
         pkgs.nh
         pkgs.nixd
