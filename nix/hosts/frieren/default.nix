@@ -19,6 +19,7 @@
       self.nixosModules.framework-laptop13-amd-ai-300
       self.nixosModules.keyd-colemak
       self.nixosModules.aiz
+      self.nixosModules.alloy
     ];
     specialArgs = {inherit self;};
   };

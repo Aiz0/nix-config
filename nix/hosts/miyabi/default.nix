@@ -15,6 +15,7 @@
       self.nixosModules.qbittorrent
       self.nixosModules.nvidia-gpu
       self.nixosModules.aiz
+      self.nixosModules.alloy
     ];
     specialArgs = {inherit self;};
   };

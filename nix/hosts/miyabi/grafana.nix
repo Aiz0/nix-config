@@ -44,6 +44,7 @@ _: {
 
       loki = {
         enable = true;
+        dataDir = "/var/lib/loki";
 
         configuration = {
           auth_enabled = false;
@@ -54,69 +55,43 @@ _: {
           };
 
           common = {
-            instance_addr = "0.0.0.0";
-            path_prefix = "/tmp/loki";
-
-            storage = {
-              filesystem = {
-                chunks_directory = "/tmp/loki/chunks";
-                rules_directory = "/tmp/loki/rules";
-              };
-            };
-
+            path_prefix = "/var/lib/loki";
             replication_factor = 1;
 
-            ring = {
-              kvstore = {
-                store = "inmemory";
-              };
+            storage.filesystem = {
+              chunks_directory = "/var/lib/loki/chunks";
+              rules_directory = "/var/lib/loki/rules";
             };
+
+            ring.kvstore.store = "inmemory";
           };
 
-          frontend = {
-            max_outstanding_per_tenant = 2048;
-          };
-
-          pattern_ingester = {
-            enabled = true;
+          compactor = {
+            working_directory = "/var/lib/loki/compactor";
+            retention_enabled = true;
+            delete_request_store = "filesystem";
           };
 
           limits_config = {
-            max_global_streams_per_user = 0;
-            ingestion_rate_mb = 50000;
-            ingestion_burst_size_mb = 50000;
+            retention_period = "30d";
+            reject_old_samples_max_age = "720h";
             volume_enabled = true;
           };
 
-          query_range = {
-            results_cache = {
-              cache = {
-                embedded_cache = {
-                  enabled = true;
-                  max_size_mb = 100;
-                };
+          schema_config.configs = [
+            {
+              from = "2026-01-01";
+              store = "tsdb";
+              object_store = "filesystem";
+              schema = "v13";
+              index = {
+                prefix = "index_";
+                period = "24h";
               };
-            };
-          };
+            }
+          ];
 
-          schema_config = {
-            configs = [
-              {
-                from = "2026-01-01";
-                store = "tsdb";
-                object_store = "filesystem";
-                schema = "v13";
-                index = {
-                  prefix = "index_";
-                  period = "24h";
-                };
-              }
-            ];
-          };
-
-          analytics = {
-            reporting_enabled = false;
-          };
+          analytics.reporting_enabled = false;
         };
       };
 
@@ -126,6 +101,16 @@ _: {
         inherit (config.mySnippets.tailnet.networkMap.prometheus) port;
 
         scrapeConfigs = [
+          {
+            job_name = "loki";
+            static_configs = [
+              {
+                targets = ["127.0.0.1:3030"];
+                labels.instance = "miyabi";
+              }
+            ];
+          }
+
           {
             job_name = "bazarr";
             static_configs = [

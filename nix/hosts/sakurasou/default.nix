@@ -17,6 +17,7 @@
       self.nixosModules.podman
       self.nixosModules.qbittorrent
       self.nixosModules.aiz
+      self.nixosModules.alloy
     ];
     specialArgs = {inherit self;};
   };
