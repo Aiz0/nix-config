@@ -12,6 +12,7 @@ _: {
       settings.excludes = [
         "secrets/**"
         "k8s/secrets/**"
+        "k8s/flux-system/gotk-components.yaml"
         "nix/modules/aiz/desktop/skills/google/**"
       ];
     };

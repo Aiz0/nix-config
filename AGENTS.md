@@ -24,7 +24,7 @@ The only configurations are `sakurasou`, `frieren`, and `miyabi`. `facter.json` 
 
 ## Kubernetes changes
 
-Nothing is deployed yet. Manifests go under `k8s/<app>/` as plain kustomize, applied as one tree with `kubectl apply -k k8s/`; encrypted secrets go in `k8s/secrets/`.
+miyabi runs k3s, and Flux reconciles the k8s tree from `main` on tangled. Manifests go under `k8s/<app>/` as plain kustomize; encrypted secrets go in `k8s/secrets/`. NixOS still owns the host itself (`nix/hosts/miyabi/`).
 
 ## Commit messages
 
