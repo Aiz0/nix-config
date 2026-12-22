@@ -28,6 +28,8 @@ _: {
         default = {
           id = 0;
           sine.enable = true;
+
+          settings."identity.fxaccounts.autoconfig.uri" = "https://at-fire-sync.nickthesick.com";
         };
       };
     };
